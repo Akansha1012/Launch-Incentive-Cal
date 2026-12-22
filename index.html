@@ -1,0 +1,371 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Goa Q3 Launch Incentives</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link id="fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Figtree:wght@400;600;700;800&display=swap">
+<style id="css">
+/* Layout: one narrow column, phone first. Picker on top, then the person's month, moves, quarter. */
+:root{
+  --bg:#f6f3f9; --surface:#ffffff; --sunk:#efe9f5; --ink:#1d1430; --ink2:#4d4362; --muted:#7c7290; --line:#e2dbea;
+  --plum:#3a2266; --plum-soft:#ebe3f6; --gold:#9a6a12; --gold-soft:#f6ecd7; --gold-bar:#c99a3c;
+  --good:#1e7a4c; --good-soft:#dcefe4; --warn:#9a5a00; --warn-soft:#f8ead2; --zero:#b4aac4;
+  --display:"Fraunces", Georgia, "Times New Roman", serif;
+  --body:"Figtree", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#130d1d; --surface:#1d152b; --sunk:#271d38; --ink:#f2edf8; --ink2:#c4b8d6; --muted:#8f84a3; --line:#33284a;
+  --plum:#c9b2f0; --plum-soft:#2d2145; --gold:#e8bd62; --gold-soft:#3a2d14; --gold-bar:#d9aa4c;
+  --good:#5ccb91; --good-soft:#173527; --warn:#e8a94d; --warn-soft:#3a2b14; --zero:#4b3f60; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#130d1d; --surface:#1d152b; --sunk:#271d38; --ink:#f2edf8; --ink2:#c4b8d6; --muted:#8f84a3; --line:#33284a;
+  --plum:#c9b2f0; --plum-soft:#2d2145; --gold:#e8bd62; --gold-soft:#3a2d14; --gold-bar:#d9aa4c;
+  --good:#5ccb91; --good-soft:#173527; --warn:#e8a94d; --warn-soft:#3a2b14; --zero:#4b3f60; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding-block:22px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px}
+h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:30px;line-height:1.1} h2{font-size:20px} h3{font-size:16px}
+.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.muted{color:var(--muted)} .ink2{color:var(--ink2)} .small{font-size:13px}
+.num{font-variant-numeric:tabular-nums}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.picker{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:inline-flex;background:var(--sunk);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;font:inherit;font-weight:600;color:var(--ink2);padding:7px 14px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--plum);color:var(--surface)}
+select,input{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-width:0}
+select#name{flex:1 1 220px;font-weight:600}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.hero{background:var(--plum-soft);border:0}
+.hero .big{font-family:var(--display);font-size:44px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums}
+.hero .of{font-size:15px;color:var(--ink2)}
+.track{position:relative;height:14px;border-radius:7px;background:var(--surface);margin:30px 0 26px;overflow:visible}
+.track .fill{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:var(--gold-bar);max-width:100%}
+.tick{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ink2);opacity:.55}
+.tick span{position:absolute;left:50%;transform:translateX(-50%);font-size:11px;font-weight:700;white-space:nowrap;color:var(--ink2)}
+.tick .up{top:-20px} .tick .dn{bottom:-20px;color:var(--gold)}
+.earn{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline}
+.earn .amt{font-family:var(--display);font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}
+.next{font-size:16px} .next b{color:var(--gold)}
+.gates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gate{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:2px;min-width:0;background:var(--surface)}
+.gate.done{border-color:var(--good);background:var(--good-soft)}
+.gate .t{font-weight:700;font-size:13px;color:var(--ink2)}
+.gate .v{font-family:var(--display);font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.gates{grid-template-columns:minmax(0,1fr)}}
+.step{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px}
+.step + .step{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.n{width:32px;height:32px;border-radius:50%;background:var(--gold-soft);color:var(--gold);display:grid;place-items:center;font-weight:800;font-family:var(--display)}
+.impact{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--gold-soft);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;margin:8px 0 10px}
+.deals{display:flex;flex-direction:column;gap:6px}
+.deal{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:9px 12px;border-radius:10px;background:var(--sunk)}
+.deal .c{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.deal .v{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.deal .m{grid-column:1/-1;font-size:12px;color:var(--muted)}
+.chip{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--warn-soft);color:var(--warn);margin-right:4px}
+.chip.ok{background:var(--good-soft);color:var(--good)}
+.q{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.qm{border-radius:12px;padding:12px;background:var(--sunk);display:flex;flex-direction:column;gap:2px;min-width:0}
+.qm.cur{outline:2px solid var(--gold)}
+.qm .p{font-family:var(--display);font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.mini{height:6px;border-radius:3px;background:var(--surface);overflow:hidden;margin:4px 0}
+.mini i{display:block;height:100%;background:var(--gold-bar)}
+details summary{cursor:pointer;font-weight:700}
+details ul{margin:10px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;color:var(--ink2)}
+.btn{font:inherit;font-weight:700;border-radius:10px;padding:9px 14px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.btn.primary{background:var(--plum);border-color:var(--plum);color:var(--surface)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+td input{width:96px;text-align:right}
+.empty{text-align:center;padding:30px 18px;display:flex;flex-direction:column;gap:10px;align-items:center}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:left;width:100%}
+.rules div{background:var(--sunk);border-radius:12px;padding:12px}
+.rules b{display:block;font-family:var(--display);font-size:22px;color:var(--gold)}
+@media (max-width:520px){.rules{grid-template-columns:minmax(0,1fr)}}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;z-index:20}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<div class="wrap" id="root"></div>
+<div class="toast" id="toast" hidden></div>
+<script id="skel" type="text/plain"><!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body></script>
+<script id="state" type="application/json">{"apps":[{"id":"","client":"Prankul M.","launch":"One Goa - Plots Q3FY27","date":"2026-10-01","status":"BA2 Paid","plot":"B-176","cv":7016651,"scv":7016643,"chk":true,"pcf":"2026-10-16","ba2":"2026-10-31","csm":"Anshika Singh","ctl":"Pragati Navalkar"},{"id":"","client":"Amal R.","launch":"One Goa - Plots Q3FY27","date":"2026-10-06","status":"BA2 Paid","plot":"A-371","cv":15481193,"scv":15481194,"chk":true,"pcf":"2026-10-06","ba2":"2026-10-12","csm":"Anuj Negi","ctl":"HARSHISH SINGH"},{"id":"","client":"Pradeep Y.","launch":"Gulf of Goa Plots Q3FY27","date":"2026-10-06","status":"BA2 Paid","plot":"T92","cv":11193168,"scv":11193168,"chk":true,"pcf":"","ba2":"","csm":"Muskaan Srivastava","ctl":"Srishti Srivastava"},{"id":"","client":"Nagaraj S.","launch":"One Goa Resi - Q3FY27","date":"2026-10-10","status":"BA2 Paid","plot":"B-505","cv":6880000,"scv":6880000,"chk":true,"pcf":"2026-10-14","ba2":"2026-10-17","csm":"Muskaan Srivastava","ctl":"Srishti Srivastava"},{"id":"","client":"Jyotsna C.","launch":"Gulf of Goa Villas - Q3FY27","date":"2026-10-10","status":"BA2 Paid","plot":"Villa 11","cv":42311520,"scv":40619096,"chk":true,"pcf":"2026-10-12","ba2":"","csm":"Mayank Mishra","ctl":"HARSHISH SINGH"},{"id":"","client":"Avijeet B.","launch":"One Goa - Plots Q3FY27","date":"2026-10-11","status":"BA2 Paid","plot":"A-395","cv":14092393,"scv":14092393,"chk":true,"pcf":"2026-10-11","ba2":"2026-10-28","csm":"Shreya Pharasi","ctl":"Aditya Sharma"},{"id":"","client":"Ravishankar S.","launch":"One Goa - Plots Q3FY27","date":"2026-10-14","status":"BA2 Paid","plot":"B-242","cv":11717680,"scv":0,"chk":false,"pcf":"","ba2":"","csm":"Shreya Pharasi","ctl":"Aditya Sharma"},{"id":"","client":"Ayushi K.","launch":"One Goa - Plots Q3FY27","date":"2026-10-14","status":"BA2 Paid","plot":"B-246","cv":11671297,"scv":11671284,"chk":true,"pcf":"2026-10-18","ba2":"2026-11-18","csm":"Srishti Srivastava","ctl":"Srishti Srivastava"},{"id":"","client":"Manmeet Y.","launch":"One Goa - Plots Q3FY27","date":"2026-10-14","status":"BA2 Paid","plot":"C-076","cv":6424670,"scv":6373639,"chk":true,"pcf":"2026-10-18","ba2":"2026-10-20","csm":"Gunjan Sharma","ctl":"Srishti Srivastava"},{"id":"","client":"Rohit V.","launch":"One Goa - Plots Q3FY27","date":"2026-10-14","status":"BA2 Paid","plot":"A-387","cv":15203493,"scv":15203493,"chk":true,"pcf":"2026-10-19","ba2":"","csm":"Muskaan Srivastava","ctl":"Srishti Srivastava"},{"id":"","client":"Balaji N.","launch":"One Goa - Plots Q3FY27","date":"2026-10-16","status":"BA2 Paid","plot":"A-368","cv":16314493,"scv":16314484,"chk":true,"pcf":"2026-10-17","ba2":"2026-10-21","csm":"Muskaan Srivastava","ctl":"Srishti Srivastava"},{"id":"","client":"Rahul C.","launch":"One Goa - Plots Q3FY27","date":"2026-10-17","status":"BA2 Paid","plot":"A-364","cv":17796093,"scv":17796094,"chk":true,"pcf":"2026-10-19","ba2":"2026-10-27","csm":"Shreya Pharasi","ctl":"Aditya Sharma"},{"id":"","client":"Kush M.","launch":"One Goa - Plots Q3FY27","date":"2026-10-17","status":"BA2 Paid","plot":"B-249","cv":11717680,"scv":11717667,"chk":true,"pcf":"","ba2":"","csm":"Aditya Sharma","ctl":"Aditya Sharma"},{"id":"","client":"Ratnesh P.","launch":"One Goa - Plots Q3FY27","date":"2026-10-17","status":"BA2 Paid","plot":"B-232","cv":11717680,"scv":11717667,"chk":true,"pcf":"2026-10-17","ba2":"2026-10-26","csm":"Shreya Pharasi","ctl":"Aditya Sharma"},{"id":"","client":"Girish K.","launch":"One Goa - Plots Q3FY27","date":"2026-10-17","status":"PCF Paid","plot":"B-045","cv":7228870,"scv":0,"chk":false,"pcf":"2026-11-06","ba2":"","csm":"Srishti Srivastava","ctl":"Srishti Srivastava"},{"id":"","client":"Mukul G.","launch":"One Goa - Plots Q3FY27","date":"2026-10-17","status":"BA2 Paid","plot":"B-247","cv":12736097,"scv":12736097,"chk":true,"pcf":"2026-10-21","ba2":"2026-10-27","csm":"Gunjan Sharma","ctl":"Srishti Srivastava"},{"id":"","client":"Nikhil K.","launch":"One Goa - Plots Q3FY27","date":"2026-10-17","status":"BA2 Paid","plot":"B-237","cv":11717680,"scv":11717667,"chk":true,"pcf":"","ba2":"","csm":"Aditya Sharma","ctl":"Aditya Sharma"},{"id":"","client":"Ashok S.","launch":"One Goa - Plots Q3FY27","date":"2026-10-17","status":"BA2 Paid","plot":"B-250","cv":11717697,"scv":11717684,"chk":true,"pcf":"2026-10-31","ba2":"2026-11-02","csm":"Mayank Mishra","ctl":"Mayank Mishra"},{"id":"","client":"Ashutosh P.","launch":"One Goa - Plots Q3FY27","date":"2026-10-17","status":"BA2 Paid","plot":"A-315","cv":8288928,"scv":8288923,"chk":true,"pcf":"2026-10-27","ba2":"","csm":"HARSHISH SINGH","ctl":"HARSHISH SINGH"},{"id":"","client":"Thampana M.","launch":"One Goa - Plots Q3FY27","date":"2026-10-18","status":"BA2 Paid","plot":"B-228","cv":15498640,"scv":15498640,"chk":true,"pcf":"2026-10-18","ba2":"2026-10-31","csm":"Aditya Sharma","ctl":"Aditya Sharma"},{"id":"","client":"Gladwin B.","launch":"One Goa - Plots Q3FY27","date":"2026-10-18","status":"BA2 Paid","plot":"B-231","cv":15568817,"scv":15568817,"chk":true,"pcf":"2026-10-19","ba2":"2026-10-23","csm":"Pragati Navalkar","ctl":"Pragati Navalkar"},{"id":"","client":"Simmi W.","launch":"One Goa - Plots Q3FY27","date":"2026-10-18","status":"BA2 Paid","plot":"B-245","cv":11485197,"scv":11485184,"chk":true,"pcf":"2026-10-19","ba2":"2026-10-20","csm":"HARSHISH SINGH","ctl":"HARSHISH SINGH"},{"id":"","client":"Abhishek N.","launch":"One Goa - Plots Q3FY27","date":"2026-10-18","status":"BA2 Paid","plot":"B-244","cv":11717697,"scv":11717684,"chk":true,"pcf":"2026-10-18","ba2":"","csm":"HARSHISH SINGH","ctl":"HARSHISH SINGH"},{"id":"","client":"Manish C.","launch":"One Goa - Plots Q3FY27","date":"2026-10-18","status":"BA2 Paid","plot":"B-204","cv":10790236,"scv":10789439,"chk":true,"pcf":"2026-10-27","ba2":"2026-10-31","csm":"Tanuja Thakur","ctl":"Mayank Mishra"},{"id":"","client":"Ravi K.","launch":"One Goa - Plots Q3FY27","date":"2026-10-19","status":"BA2 Paid","plot":"A-022","cv":10381428,"scv":10381423,"chk":true,"pcf":"2026-10-20","ba2":"2026-10-23","csm":"Vishnu Singh","ctl":"Pragati Navalkar"},{"id":"","client":"Chandrikadevi M.","launch":"One Goa - Plots Q3FY27","date":"2026-10-19","status":"BA2 Paid","plot":"B-248","cv":12623291,"scv":12623291,"chk":true,"pcf":"","ba2":"2026-10-26","csm":"Gunjan Sharma","ctl":"Srishti Srivastava"},{"id":"","client":"Yash C.","launch":"One Goa - Plots Q3FY27","date":"2026-10-20","status":"BA2 Paid","plot":"C-072","cv":6829802,"scv":6829792,"chk":true,"pcf":"2026-10-20","ba2":"2026-10-26","csm":"Vishnu Singh","ctl":"Pragati Navalkar"},{"id":"","client":"Sunil H.","launch":"One Goa - Plots Q3FY27","date":"2026-10-20","status":"BA2 Paid","plot":"B-236","cv":11717680,"scv":11717667,"chk":true,"pcf":"","ba2":"","csm":"Shreya Pharasi","ctl":"Aditya Sharma"},{"id":"","client":"Aviral/mohit G.","launch":"Gulf of Goa Villas - Q3FY27","date":"2026-10-20","status":"BA2 Paid","plot":"Villa 12","cv":45998860,"scv":44158896,"chk":true,"pcf":"2026-10-21","ba2":"","csm":"HARSHISH SINGH","ctl":"HARSHISH SINGH"},{"id":"","client":"Shuchi S.","launch":"One Goa - Plots Q3FY27","date":"2026-10-20","status":"BA2 Paid","plot":"A-042","cv":12387724,"scv":12387724,"chk":true,"pcf":"","ba2":"2026-10-20","csm":"Mayank Mishra","ctl":"Mayank Mishra"},{"id":"","client":"Manmeet Y.","launch":"One Goa - Plots Q3FY27","date":"2026-10-20","status":"BA2 Paid","plot":"B-047","cv":6373639,"scv":6424670,"chk":true,"pcf":"2026-10-20","ba2":"2026-10-22","csm":"Gunjan Sharma","ctl":"Srishti Srivastava"},{"id":"","client":"Manoranjini","launch":"One Goa - Plots Q3FY27","date":"2026-10-20","status":"BA2 Paid","plot":"B-243","cv":12643597,"scv":12643584,"chk":true,"pcf":"2026-10-24","ba2":"2026-11-18","csm":"Pragati Navalkar","ctl":"Pragati Navalkar"},{"id":"","client":"Capt. T.","launch":"One Goa - Plots Q3FY27","date":"2026-10-21","status":"BA2 Paid","plot":"A-372","cv":15944293,"scv":15944293,"chk":true,"pcf":"2026-10-23","ba2":"2026-11-02","csm":"Srishti Srivastava","ctl":"Srishti Srivastava"},{"id":"","client":"Dara K.","launch":"One Goa - Plots Q3FY27","date":"2026-10-22","status":"BA2 Paid","plot":"B-239","cv":13569497,"scv":13569484,"chk":true,"pcf":"2026-10-23","ba2":"2026-11-12","csm":"Vishnu Singh","ctl":"Pragati Navalkar"},{"id":"","client":"Vijaya G.","launch":"One Goa - Plots Q3FY27","date":"2026-10-23","status":"BA2 Paid","plot":"A-204","cv":9823228,"scv":9823228,"chk":true,"pcf":"","ba2":"2026-10-23","csm":"Gunjan Sharma","ctl":"Srishti Srivastava"},{"id":"","client":"Sayli R.","launch":"One Goa - Plots Q3FY27","date":"2026-10-23","status":"PCF Paid","plot":"A-386","cv":15481193,"scv":0,"chk":false,"pcf":"2026-10-26","ba2":"","csm":"Shreya Pharasi","ctl":"Aditya Sharma"},{"id":"","client":"Lovekesh G.","launch":"Gulf of Goa Villas - Q3FY27","date":"2026-10-23","status":"BA2 Paid","plot":"Villa 7","cv":42888600,"scv":41238500,"chk":true,"pcf":"2026-10-31","ba2":"2026-11-04","csm":"Aditya Sharma","ctl":"Aditya Sharma"},{"id":"","client":"Soamshekhar","launch":"One Goa - Plots Q3FY27","date":"2026-10-23","status":"BA2 Paid","plot":"B-240","cv":12041997,"scv":12041984,"chk":true,"pcf":"","ba2":"2026-10-27","csm":"Mayank Mishra","ctl":"Mayank Mishra"},{"id":"","client":"Jeetender B.","launch":"One Goa - Plots Q3FY27","date":"2026-10-24","status":"BA2 Paid","plot":"B-238","cv":11717697,"scv":11717667,"chk":true,"pcf":"","ba2":"","csm":"Aditya Sharma","ctl":"Aditya Sharma"},{"id":"","client":"Ram C.","launch":"Gulf of Goa Plots Q3FY27","date":"2026-10-24","status":"PCF Paid","plot":"T183","cv":33492093,"scv":0,"chk":false,"pcf":"2026-11-16","ba2":"","csm":"Srishti Srivastava","ctl":"Srishti Srivastava"},{"id":"","client":"Preeti N.","launch":"One Goa - Plots Q3FY27","date":"2026-10-27","status":"BA2 Paid","plot":"A-365","cv":16870193,"scv":16870193,"chk":true,"pcf":"2026-10-27","ba2":"2026-10-30","csm":"Pragati Navalkar","ctl":"Pragati Navalkar"},{"id":"","client":"Vijay M.","launch":"One Goa - Plots Q3FY27","date":"2026-10-30","status":"BA2 Paid","plot":"B-273","cv":9544128,"scv":9544066,"chk":true,"pcf":"","ba2":"2026-11-19","csm":"Anshika Singh","ctl":"Pragati Navalkar"},{"id":"","client":"Naresh R.","launch":"One Goa - Plots Q3FY27","date":"2026-10-31","status":"BA2 Paid","plot":"B-241","cv":11810197,"scv":11810184,"chk":true,"pcf":"2026-11-01","ba2":"","csm":"HARSHISH SINGH","ctl":"HARSHISH SINGH"},{"id":"","client":"Tarun D.","launch":"One Goa - Plots Q3FY27","date":"2026-10-31","status":"BA2 Paid","plot":"B-261","cv":7110051,"scv":7110043,"chk":true,"pcf":"2026-11-03","ba2":"2026-11-18","csm":"Pragati Navalkar","ctl":"Pragati Navalkar"},{"id":"","client":"Jawahar B.","launch":"One Goa - Plots Q3FY27","date":"2026-11-01","status":"BA2 Paid","plot":"A-370","cv":17518293,"scv":17517830,"chk":true,"pcf":"2026-11-02","ba2":"2026-11-07","csm":"Anshika Jaiswal","ctl":"Aditya Sharma"},{"id":"","client":"Dilip S.","launch":"One Goa - Plots Q3FY27","date":"2026-11-04","status":"BA2 Paid","plot":"B-287","cv":9730228,"scv":9924956,"chk":true,"pcf":"","ba2":"2026-11-18","csm":"Anuj Negi","ctl":"Srishti Srivastava"},{"id":"","client":"Kashif K.","launch":"One Goa - Plots Q3FY27","date":"2026-11-06","status":"BA2 Paid","plot":"A-394","cv":14833093,"scv":14833093,"chk":true,"pcf":"2026-11-02","ba2":"2026-11-04","csm":"Shreya Pharasi","ctl":"Aditya Sharma"},{"id":"","client":"Gaurav R.","launch":"One Goa - Plots Q3FY27","date":"2026-11-07","status":"BA2 Paid","plot":"A-196","cv":9340064,"scv":9340059,"chk":true,"pcf":"2026-11-14","ba2":"2026-11-15","csm":"Anuj Negi","ctl":"Srishti Srivastava"},{"id":"","client":"Anil R.","launch":"One Goa - Plots Q3FY27","date":"2026-11-07","status":"PCF Paid","plot":"B-229","cv":12550997,"scv":0,"chk":false,"pcf":"2026-11-20","ba2":"","csm":"Aditya Sharma","ctl":"Aditya Sharma"},{"id":"","client":"Gaurav S.","launch":"One Goa Resi - Q3FY27","date":"2026-11-08","status":"BA2 Paid","plot":"B-508","cv":8557477,"scv":8182600,"chk":true,"pcf":"2026-12-01","ba2":"2026-12-14","csm":"Aditya Sharma","ctl":"Aditya Sharma"},{"id":"","client":"Ashwin","launch":"One Goa - Plots Q3FY27","date":"2026-11-08","status":"BA2 Paid","plot":"A-550","cv":8231864,"scv":0,"chk":false,"pcf":"2026-11-13","ba2":"","csm":"Mayank Mishra","ctl":"Mayank Mishra"},{"id":"","client":"Ajay M.","launch":"One Goa - Plots Q3FY27","date":"2026-11-11","status":"BA2 Paid","plot":"B-220","cv":9563728,"scv":9563723,"chk":true,"pcf":"2026-11-20","ba2":"2026-11-29","csm":"Divye Pandey","ctl":"Aditya Sharma"},{"id":"","client":"Ankur A.","launch":"One Goa - Plots Q3FY27","date":"2026-11-12","status":"BA2 Paid","plot":"B-401","cv":7739303,"scv":7739298,"chk":true,"pcf":"","ba2":"","csm":"Srishti Srivastava","ctl":"Srishti Srivastava"},{"id":"","client":"Gurminder S.","launch":"One Goa - Plots Q3FY27","date":"2026-11-14","status":"BA2 Paid","plot":"A-264","cv":9730228,"scv":9730223,"chk":true,"pcf":"2026-11-16","ba2":"","csm":"Anuj Negi","ctl":"Srishti Srivastava"},{"id":"","client":"Unnat S.","launch":"One Goa - Plots Q3FY27","date":"2026-11-14","status":"PCF Paid","plot":"A-128","cv":5619854,"scv":0,"chk":false,"pcf":"2026-11-14","ba2":"","csm":"Anuj Negi","ctl":"Srishti Srivastava"},{"id":"","client":"Sanjay T.","launch":"One Goa - Plots Q3FY27","date":"2026-11-15","status":"BA2 Paid","plot":"C-181","cv":8258824,"scv":8258797,"chk":true,"pcf":"2026-11-15","ba2":"2026-11-22","csm":"Muskaan Srivastava","ctl":"Srishti Srivastava"},{"id":"","client":"Sunil H.","launch":"One Goa - Plots Q3FY27","date":"2026-11-18","status":"BA2 Paid","plot":"B-233","cv":11717680,"scv":11717667,"chk":true,"pcf":"","ba2":"","csm":"Shreya Pharasi","ctl":"Aditya Sharma"},{"id":"","client":"Sunil H.","launch":"One Goa - Plots Q3FY27","date":"2026-11-18","status":"BA2 Paid","plot":"B-234","cv":11717680,"scv":11717667,"chk":true,"pcf":"","ba2":"","csm":"Shreya Pharasi","ctl":"Aditya Sharma"},{"id":"","client":"Ashima N.","launch":"One Goa - Plots Q3FY27","date":"2026-11-19","status":"BA2 Paid","plot":"C-090","cv":8897760,"scv":8897752,"chk":true,"pcf":"2026-11-20","ba2":"2026-11-24","csm":"Shreya Pharasi","ctl":"Aditya Sharma"},{"id":"","client":"Ashutosh C.","launch":"One Goa - Plots Q3FY27","date":"2026-11-19","status":"EOI Paid","plot":"","cv":0,"scv":0,"chk":false,"pcf":"","ba2":"","csm":"Muskaan Srivastava","ctl":"Srishti Srivastava"},{"id":"","client":"Vishwa S.","launch":"One Goa - Plots Q3FY27","date":"2026-11-21","status":"BA2 Paid","plot":"B-030","cv":7483951,"scv":7483943,"chk":true,"pcf":"2026-11-21","ba2":"2026-12-01","csm":"Anuj Negi","ctl":"Srishti Srivastava"},{"id":"","client":"Rajan S.","launch":"One Goa - Plots Q3FY27","date":"2026-11-21","status":"PCF Paid","plot":"A-388","cv":14705280,"scv":0,"chk":false,"pcf":"2026-11-21","ba2":"","csm":"Vishnu Singh","ctl":"Pragati Navalkar"},{"id":"","client":"Reena S.","launch":"One Goa Resi - Q3FY27","date":"2026-11-22","status":"BA2 Paid","plot":"B-802","cv":8418770,"scv":8093700,"chk":true,"pcf":"2026-11-23","ba2":"2026-11-29","csm":"Anshika Singh","ctl":"Mayank Mishra"},{"id":"","client":"Anup C.","launch":"One Goa - Plots Q3FY27","date":"2026-11-22","status":"PCF Paid","plot":"A-311","cv":9595105,"scv":0,"chk":false,"pcf":"2026-11-28","ba2":"","csm":"Pragati Navalkar","ctl":"Pragati Navalkar"},{"id":"","client":"Prabha R.","launch":"One Goa - Plots Q3FY27","date":"2026-11-22","status":"BA2 Paid","plot":"C-314","cv":8384288,"scv":8384288,"chk":true,"pcf":"2026-11-26","ba2":"2026-12-01","csm":"Vishnu Singh","ctl":"Pragati Navalkar"},{"id":"","client":"Ashokan N.","launch":"One Goa - Plots Q3FY27","date":"2026-11-23","status":"BA2 Paid","plot":"A-118","cv":8409278,"scv":8409278,"chk":true,"pcf":"2026-11-24","ba2":"","csm":"HARSHISH SINGH","ctl":"HARSHISH SINGH"},{"id":"","client":"Nitin S.","launch":"One Goa - Plots Q3FY27","date":"2026-11-24","status":"EOI Paid","plot":"","cv":0,"scv":0,"chk":false,"pcf":"","ba2":"","csm":"HARSHISH SINGH","ctl":"HARSHISH SINGH"},{"id":"","client":"Samit M.","launch":"One Goa - Plots Q3FY27","date":"2026-11-24","status":"EOI Paid","plot":"","cv":0,"scv":0,"chk":false,"pcf":"","ba2":"","csm":"Anshika Singh","ctl":"Mayank Mishra"},{"id":"","client":"Manoj K.","launch":"One Goa - Plots Q3FY27","date":"2026-11-24","status":"EOI Paid","plot":"","cv":0,"scv":0,"chk":false,"pcf":"","ba2":"","csm":"Mayank Mishra","ctl":"Mayank Mishra"},{"id":"","client":"Sudesh V.","launch":"One Goa - Plots Q3FY27","date":"2026-11-27","status":"PCF Paid","plot":"B-713","cv":9725764,"scv":0,"chk":false,"pcf":"2026-12-02","ba2":"","csm":"Muskaan Srivastava","ctl":"Srishti Srivastava"},{"id":"","client":"Mohit K.","launch":"One Goa - Plots Q3FY27","date":"2026-11-27","status":"BA2 Paid","plot":"A-001","cv":9451940,"scv":9451935,"chk":true,"pcf":"","ba2":"2026-12-01","csm":"HARSHISH SINGH","ctl":"HARSHISH SINGH"},{"id":"","client":"Rajesh C.","launch":"One Goa - Plots Q3FY27","date":"2026-11-28","status":"PCF Paid","plot":"B-306","cv":8290992,"scv":0,"chk":false,"pcf":"2026-12-04","ba2":"","csm":"Divye Pandey","ctl":"Aditya Sharma"},{"id":"","client":"Sudeep S.","launch":"One Goa - Plots Q3FY27","date":"2026-11-28","status":"EOI Paid","plot":"","cv":0,"scv":0,"chk":false,"pcf":"","ba2":"","csm":"Muskaan Srivastava","ctl":"Srishti Srivastava"},{"id":"","client":"Abhishek","launch":"One Goa - Plots Q3FY27","date":"2026-11-28","status":"EOI Paid","plot":"","cv":0,"scv":0,"chk":false,"pcf":"","ba2":"","csm":"Pradeep Rawat","ctl":"Pragati Navalkar"},{"id":"","client":"Skyline L.","launch":"One Goa - Plots Q3FY27","date":"2026-11-28","status":"Proposed","plot":"B-433","cv":12724120,"scv":0,"chk":false,"pcf":"","ba2":"","csm":"Akansha Ramesh","ctl":"Akansha Ramesh"},{"id":"","client":"Lokesh K.","launch":"One Goa - Plots Q3FY27","date":"2026-11-28","status":"EOI Paid","plot":"","cv":0,"scv":0,"chk":false,"pcf":"","ba2":"","csm":"Anshika Singh","ctl":"Mayank Mishra"},{"id":"","client":"Digvijay T.","launch":"One Goa - Plots Q3FY27","date":"2026-12-03","status":"Proposed","plot":"A-559","cv":12796144,"scv":0,"chk":false,"pcf":"","ba2":"","csm":"Anuj Negi","ctl":"Srishti Srivastava"},{"id":"","client":"Narasimha M.","launch":"One Goa - Plots Q3FY27","date":"2026-12-03","status":"PCF Paid","plot":"A-085","cv":8393403,"scv":0,"chk":false,"pcf":"2026-12-04","ba2":"","csm":"Srishti Srivastava","ctl":"Srishti Srivastava"},{"id":"","client":"Pradeep M.","launch":"One Goa - Plots Q3FY27","date":"2026-12-03","status":"PCF Paid","plot":"A-594","cv":8295338,"scv":0,"chk":false,"pcf":"2026-12-07","ba2":"2026-12-20","csm":"Anshika Jaiswal","ctl":"Aditya Sharma"},{"id":"","client":"Tarak J.","launch":"One Goa - Plots Q3FY27","date":"2026-12-04","status":"BA2 Paid","plot":"A-228","cv":10364628,"scv":10474428,"chk":true,"pcf":"","ba2":"","csm":"Shreya Pharasi","ctl":"Aditya Sharma"},{"id":"","client":"Bipin","launch":"One Goa - Plots Q3FY27","date":"2026-12-04","status":"EOI Paid","plot":"","cv":0,"scv":0,"chk":false,"pcf":"","ba2":"","csm":"Mayank Mishra","ctl":"Mayank Mishra"},{"id":"","client":"Piyush G.","launch":"One Goa - Plots Q3FY27","date":"2026-12-04","status":"BA2 Paid","plot":"B-721","cv":9543265,"scv":9543260,"chk":true,"pcf":"2026-12-04","ba2":"2026-12-09","csm":"Vishnu Singh","ctl":"Pragati Navalkar"},{"id":"","client":"Gauri G.","launch":"Gulf of Goa Villas - Q3FY27","date":"2026-12-07","status":"PCF Paid","plot":"Villa 1","cv":46188600,"scv":0,"chk":false,"pcf":"2026-12-20","ba2":"","csm":"Mayank Mishra","ctl":"Mayank Mishra"},{"id":"","client":"Vijay N.","launch":"One Goa - Plots Q3FY27","date":"2026-12-08","status":"PCF Paid","plot":"A-381","cv":16036793,"scv":0,"chk":false,"pcf":"2026-12-11","ba2":"","csm":"Pradeep Rawat","ctl":"Pragati Navalkar"},{"id":"","client":"Vijay N.","launch":"One Goa - Plots Q3FY27","date":"2026-12-08","status":"PCF Paid","plot":"A-382","cv":16036793,"scv":0,"chk":false,"pcf":"2026-12-12","ba2":"","csm":"Pradeep Rawat","ctl":"Pragati Navalkar"},{"id":"","client":"Pankaj M.","launch":"Gulf of Goa Plots Q3FY27","date":"2026-12-09","status":"BA2 Paid","plot":"T43","cv":14672462,"scv":14672457,"chk":true,"pcf":"2026-12-09","ba2":"2026-12-16","csm":"Aditya Sharma","ctl":"Aditya Sharma"},{"id":"","client":"Sorabh K.","launch":"One Goa - Plots Q3FY27","date":"2026-12-11","status":"EOI Paid","plot":"","cv":0,"scv":0,"chk":false,"pcf":"","ba2":"","csm":"Muskaan Srivastava","ctl":"Srishti Srivastava"},{"id":"","client":"Lalit C.","launch":"Gulf of Goa Villas - Q3FY27","date":"2026-12-11","status":"BA2 Paid","plot":"Villa 6","cv":47688600,"scv":0,"chk":false,"pcf":"2026-12-16","ba2":"2026-12-19","csm":"Pragati Navalkar","ctl":"Pragati Navalkar"},{"id":"","client":"Kishore L.","launch":"One Goa - Plots Q3FY27","date":"2026-12-11","status":"PCF Paid","plot":"A-366","cv":17796093,"scv":0,"chk":false,"pcf":"","ba2":"","csm":"Shreya Pharasi","ctl":"Aditya Sharma"},{"id":"","client":"Rajesh Y.","launch":"Gulf of Goa Villas - Q3FY27","date":"2026-12-14","status":"BA2 Paid","plot":"Villa 16","cv":44088600,"scv":0,"chk":false,"pcf":"2026-12-14","ba2":"2026-12-18","csm":"Mayank Mishra","ctl":"Mayank Mishra"},{"id":"","client":"Pranav K.","launch":"One Goa - Plots Q3FY27","date":"2026-12-15","status":"Proposed","plot":"B-235","cv":11717680,"scv":0,"chk":false,"pcf":"","ba2":"","csm":"Mayank Mishra","ctl":"Mayank Mishra"},{"id":"","client":"Hans G.","launch":"Gulf of Goa Villas - Q3FY27","date":"2026-12-15","status":"EOI Paid","plot":"","cv":0,"scv":0,"chk":false,"pcf":"","ba2":"","csm":"Kashish Thakkar","ctl":"HARSHISH SINGH"},{"id":"","client":"Hans G.","launch":"Gulf of Goa Villas - Q3FY27","date":"2026-12-15","status":"EOI Paid","plot":"","cv":0,"scv":0,"chk":false,"pcf":"","ba2":"","csm":"Kashish Thakkar","ctl":"HARSHISH SINGH"},{"id":"","client":"Jai P.","launch":"One Goa - Plots Q3FY27","date":"2026-12-17","status":"EOI Paid","plot":"","cv":0,"scv":0,"chk":false,"pcf":"","ba2":"","csm":"Muskaan Srivastava","ctl":"Srishti Srivastava"},{"id":"","client":"Arasu","launch":"One Goa - Plots Q3FY27","date":"2026-12-18","status":"EOI Paid","plot":"","cv":0,"scv":0,"chk":false,"pcf":"","ba2":"","csm":"Shreya Pharasi","ctl":"Aditya Sharma"},{"id":"","client":"Lalit S.","launch":"Gulf of Goa Villas - Q3FY27","date":"2026-12-19","status":"Proposed","plot":"Villa 4","cv":46188600,"scv":0,"chk":false,"pcf":"","ba2":"","csm":"Mayank Mishra","ctl":"Mayank Mishra"},{"id":"","client":"Bhavesh S.","launch":"One Goa - Plots Q3FY27","date":"2026-12-19","status":"EOI Paid","plot":"","cv":0,"scv":0,"chk":false,"pcf":"","ba2":"","csm":"Mayank Mishra","ctl":"Mayank Mishra"},{"id":"","client":"Nishant P.","launch":"One Goa - Plots Q3FY27","date":"2026-12-19","status":"EOI Paid","plot":"","cv":0,"scv":0,"chk":false,"pcf":"","ba2":"","csm":"Anshika Singh","ctl":"Mayank Mishra"},{"id":"","client":"Harshita S.","launch":"One Goa - Plots Q3FY27","date":"2026-12-20","status":"EOI Paid","plot":"","cv":0,"scv":0,"chk":false,"pcf":"","ba2":"","csm":"Anuj Negi","ctl":"Srishti Srivastava"},{"id":"","client":"Ankit A.","launch":"One Goa - Plots Q3FY27","date":"2026-12-20","status":"EOI Paid","plot":"","cv":0,"scv":0,"chk":false,"pcf":"","ba2":"","csm":"Vishnu Singh","ctl":"Pragati Navalkar"},{"id":"","client":"Anuja D.","launch":"One Goa - Plots Q3FY27","date":"2026-12-20","status":"EOI Paid","plot":"","cv":0,"scv":0,"chk":false,"pcf":"","ba2":"","csm":"HARSHISH SINGH","ctl":"HARSHISH SINGH"},{"id":"","client":"Pramod R.","launch":"One Goa - Plots Q3FY27","date":"2026-12-20","status":"EOI Paid","plot":"A-380","cv":16036793,"scv":0,"chk":false,"pcf":"","ba2":"","csm":"Shreya Pharasi","ctl":"Aditya Sharma"},{"id":"","client":"Sudheer C.","launch":"One Goa - Plots Q3FY27","date":"2026-12-20","status":"PCF Paid","plot":"B-616","cv":8019603,"scv":0,"chk":false,"pcf":"2026-12-20","ba2":"","csm":"Muskaan Srivastava","ctl":"Srishti Srivastava"},{"id":"","client":"Gaurav H.","launch":"Gulf of Goa Villas - Q3FY27","date":"2026-12-21","status":"Proposed","plot":"Villa 13","cv":48188600,"scv":0,"chk":false,"pcf":"","ba2":"","csm":"Pragati Navalkar","ctl":"Pragati Navalkar"},{"id":"","client":"Dinesh M.","launch":"Gulf of Goa Villas - Q3FY27","date":"2026-12-21","status":"Proposed","plot":"Villa 15","cv":48188600,"scv":0,"chk":false,"pcf":"","ba2":"","csm":"Aditya Sharma","ctl":"Aditya Sharma"}],"targets":{},"mask":true,"meta":{"file":"Master Sheet- Goa Q3 FY 26-27 (13).xlsx","asOf":"2026-12-22"}}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" id="xlsx"></script>
+<script id="app">/* Launch incentive engine (Blockbuster Q3). Pure functions. */
+var ROLES = {
+  CSM: { label: "Closing SM", rate: 0.0035, target: 5.9e7, field: "csm" },
+  CTL: { label: "Closing TL", rate: 0.0015, target: 17.7e7, field: "ctl" }
+};
+var MONTHS = [{ key: "2026-10", name: "October", short: "Oct" }, { key: "2026-11", name: "November", short: "Nov" }, { key: "2026-12", name: "December", short: "Dec" }];
+var GATES = [{ at: 0.6, mult: 1 }, { at: 0.8, mult: 2 }, { at: 1, mult: 3 }];
+var STREAK_BONUS = 0.25;
+
+function normName(n) { return String(n || "").replace(/\s+/g, " ").trim().toLowerCase(); }
+function niceName(n) { return String(n || "").replace(/\s+/g, " ").trim().toLowerCase().replace(/(^|[\s\-'])([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); }); }
+function multFor(p) { var m = 0; GATES.forEach(function (g) { if (p >= g.at - 1e-9) m = g.mult; }); return m; }
+function payout(role, achieved, target) { return ROLES[role].rate * achieved * multFor(target ? achieved / target : 0); }
+
+function people(apps, role) {
+  var f = ROLES[role].field, seen = {};
+  apps.forEach(function (a) { var k = normName(a[f]); if (k && !seen[k]) seen[k] = niceName(a[f]); });
+  return Object.keys(seen).map(function (k) { return { key: k, name: seen[k] }; }).sort(function (x, y) { return x.name.localeCompare(y.name); });
+}
+function targetFor(state, role, key, month) {
+  var t = (state.targets || {})[role + "|" + key + "|" + month];
+  return typeof t === "number" && t > 0 ? t : ROLES[role].target;
+}
+function isLive(a) { return a.status && a.status.toLowerCase() !== "cancelled"; }
+function counts(a) { return isLive(a) && !!a.ba2 && a.chk && a.scv > 0; }
+
+/* Everything one person sees for one month */
+function personMonth(state, role, key, month, todayMonth) {
+  var f = ROLES[role].field, apps = state.apps.filter(function (a) { return normName(a[f]) === key && isLive(a); });
+  var target = targetFor(state, role, key, month);
+  var counted = apps.filter(function (a) { return counts(a) && a.ba2.slice(0, 7) === month; });
+  var achieved = counted.reduce(function (t, a) { return t + a.scv; }, 0);
+  var res = { role: role, month: month, target: target, achieved: achieved, pct: target ? achieved / target : 0, counted: counted, apps: apps };
+  res.mult = multFor(res.pct);
+  res.earned = payout(role, achieved, target);
+  res.gates = GATES.map(function (g) {
+    var need = Math.max(0, g.at * target - achieved);
+    var at = Math.max(achieved, g.at * target);
+    return { at: g.at, mult: g.mult, need: need, reached: need <= 0, earn: payout(role, at, target) };
+  });
+  // moves: only for the month we are in (deals can still land in it)
+  res.open = month >= todayMonth;
+  var avg = {}; state.apps.forEach(function (a) { if (a.cv > 0 && isLive(a)) { avg[a.launch] = avg[a.launch] || [0, 0]; avg[a.launch][0] += a.cv; avg[a.launch][1]++; } });
+  var groups = [
+    { id: "system", title: "Get SFDC updated", sub: "Already paid. Get them updated on SFDC and they count straight away.", items: [] },
+    { id: "ba2", title: "Collect BA2", sub: "PCF is paid. Collect BA2 and get it marked in SFDC.", items: [] },
+    { id: "pcf", title: "Collect PCF", sub: "Plot proposed. Close the PCF, then BA2.", items: [] },
+    { id: "plot", title: "Allot a plot", sub: "EOI paid, no plot yet. Value is an estimate from the launch average.", items: [] }
+  ];
+  if (res.open) apps.forEach(function (a) {
+    if (counts(a)) return; // already counted in some month
+    var st = a.status.toLowerCase(), value = a.scv || a.cv, est = false, missing = [];
+    if (st === "ba2 paid" || (a.ba2 && !counts(a))) {
+      if (!a.ba2) missing.push("BA2 date"); if (!a.chk) missing.push("Sales Checklist"); if (!a.scv) missing.push("SFDC CV");
+      groups[0].items.push({ app: a, value: value, missing: missing, landsIn: a.ba2 ? a.ba2.slice(0, 7) : month });
+    } else if (st === "pcf paid") groups[1].items.push({ app: a, value: value });
+    else if (st === "proposed") groups[2].items.push({ app: a, value: value });
+    else {
+      if (!value && avg[a.launch]) { value = avg[a.launch][0] / avg[a.launch][1]; est = true; }
+      groups[3].items.push({ app: a, value: value, est: est });
+    }
+  });
+  var run = achieved;
+  groups.forEach(function (g) {
+    g.items.sort(function (x, y) { return y.value - x.value; });
+    g.total = g.items.reduce(function (t, i) { return t + (!i.landsIn || i.landsIn === month ? i.value : 0); }, 0);
+    run += g.total;
+    g.after = run; g.afterPct = target ? run / target : 0; g.afterEarn = payout(role, run, target);
+  });
+  res.groups = groups.filter(function (g) { return g.items.length; });
+  return res;
+}
+
+function personQuarter(state, role, key, todayMonth) {
+  var ms = MONTHS.map(function (m) { return personMonth(state, role, key, m.key, todayMonth); });
+  var base = ms.reduce(function (t, m) { return t + m.earned; }, 0);
+  var streak = ms.every(function (m) { return m.pct >= 1; });
+  return { months: ms, base: base, streak: streak, bonus: streak ? base * STREAK_BONUS : 0, total: base * (streak ? 1 + STREAK_BONUS : 1) };
+}
+
+if (typeof module !== "undefined") module.exports = { ROLES: ROLES, MONTHS: MONTHS, people: people, personMonth: personMonth, personQuarter: personQuarter, multFor: multFor, payout: payout, normName: normName };
+
+
+(function(){
+var STATE = JSON.parse(document.getElementById("state").textContent);
+var $ = function(s){ return document.querySelector(s); };
+var esc = function(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
+var cr = function(n){ return "₹" + (n / 1e7).toFixed(2) + " Cr"; };
+var rs = function(n){ n = Math.round(n); if (n >= 1e5) return "₹" + (n / 1e5).toFixed(2) + " L"; return "₹" + n.toLocaleString("en-IN"); };
+var pc = function(p){ return Math.round(p * 100) + "%"; };
+var fmtD = function(d){ if (!d) return ""; var p = d.split("-"); return +p[2] + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+p[1]-1]; };
+var mName = function(k){ var m = MONTHS.filter(function(x){ return x.key === k; })[0]; return m ? m.name : k; };
+var shortLaunch = function(l){ return String(l).replace(/\s*-?\s*Q\dFY\d\d/i, "").replace("One Goa - ", "One Goa ").trim(); };
+
+var now = new Date(), nowKey = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+var TODAY = nowKey < MONTHS[0].key ? MONTHS[0].key : nowKey;
+var STANDALONE = !(window.claude && window.claude.use);
+var ui = { role: "CSM", key: "", month: MONTHS.some(function(m){ return m.key === nowKey; }) ? nowKey : MONTHS[MONTHS.length-1].key, admin: false, canEdit: false, artifact: null, adminMonth: null };
+try { var saved = JSON.parse(localStorage.getItem("me") || "null"); if (saved && ROLES[saved.role]) { ui.role = saved.role; ui.key = saved.key || ""; } } catch(e){}
+if (STANDALONE && location.hash === "#admin") ui.canEdit = true;
+window.addEventListener("hashchange", function(){ if (STANDALONE) { ui.canEdit = location.hash === "#admin"; if (!ui.canEdit) ui.admin = false; render(); } });
+function maskName(n){ var w = String(n || "").replace(/^(mr|mrs|ms|dr)\.?\s+/i, "").trim().split(/\s+/).filter(Boolean); if (w.length < 2) return w[0] || ""; return w[0].charAt(0).toUpperCase() + w[0].slice(1).toLowerCase() + " " + w[w.length - 1].charAt(0).toUpperCase() + "."; }
+function remember(){ try { localStorage.setItem("me", JSON.stringify({ role: ui.role, key: ui.key })); } catch(e){} }
+
+function toast(t){ var el = $("#toast"); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function(){ el.hidden = true; }, 2800); }
+
+function render(){
+  var root = $("#root"), ppl = people(STATE.apps, ui.role);
+  if (ui.key && !ppl.some(function(p){ return p.key === ui.key; })) ui.key = "";
+  var meta = STATE.meta || {};
+  var h = '<header><div class="eyebrow">Blockbuster Q3 · One Goa launch</div><h1>My launch incentive</h1>' +
+    '<div class="small muted">Data from ' + esc(meta.file || "the master sheet") + (meta.asOf ? ', updated ' + esc(fmtD(meta.asOf)) : '') + '</div></header>';
+  h += '<section class="card picker" aria-label="Choose who you are"><div class="row"><div class="seg" role="group" aria-label="Role">' +
+    Object.keys(ROLES).map(function(r){ return '<button data-role="' + r + '" aria-pressed="' + (ui.role === r) + '">' + r + '</button>'; }).join("") + '</div>' +
+    '<select id="name" aria-label="Your name"><option value="">Choose your name</option>' + ppl.map(function(p){ return '<option value="' + esc(p.key) + '"' + (p.key === ui.key ? ' selected' : '') + '>' + esc(p.name) + '</option>'; }).join("") + '</select></div>' +
+    '<div class="row"><div class="seg" role="group" aria-label="Month">' + MONTHS.map(function(m){ return '<button data-month="' + m.key + '" aria-pressed="' + (ui.month === m.key) + '">' + m.short + '</button>'; }).join("") + '</div>' +
+    (ui.canEdit ? '<button class="btn" id="adminBtn" style="margin-left:auto">' + (ui.admin ? 'Back to my view' : 'Targets & data') + '</button>' : '') + '</div></section>';
+  if (ui.admin) h += adminHTML();
+  else if (!ui.key) h += introHTML();
+  else h += personHTML();
+  root.innerHTML = h;
+  bind();
+}
+
+function introHTML(){
+  return '<section class="card empty"><h2>Pick your role and name</h2><p class="ink2" style="margin:0">You will see what is already counted for you, how far you are from each payout gate, and the exact deals that can take you there.</p>' +
+    '<div class="rules"><div><b>60%</b>of your monthly target is where earning starts. 80% doubles it, 100% triples it.</div><div><b>SFDC</b>is your proof. A deal counts in the month of its BA2 date, once the Sales Checklist is done.</div><div><b>3 months</b>at 100% or more adds a 25% streak bonus on the quarter.</div></div></section>';
+}
+
+function personHTML(){
+  var R = ROLES[ui.role], q = personQuarter(STATE, ui.role, ui.key, TODAY);
+  var m = q.months.filter(function(x){ return x.month === ui.month; })[0];
+  var name = people(STATE.apps, ui.role).filter(function(p){ return p.key === ui.key; })[0].name;
+  var scale = 1.2, fillW = Math.min(m.pct, scale) / scale * 100;
+  var h = '<section class="card hero"><div class="eyebrow">' + esc(name) + ' · ' + R.label + ' · ' + mName(ui.month) + '</div>' +
+    '<div class="row" style="margin-top:8px;align-items:baseline;gap:6px 14px"><span class="big">' + pc(m.pct) + '</span><span class="of num">' + cr(m.achieved) + ' counted of your ' + cr(m.target) + ' target</span></div>' +
+    '<div class="track" role="img" aria-label="' + pc(m.pct) + ' of target"><div class="fill" style="width:' + fillW + '%"></div>' +
+    GATES.map(function(g){ return '<div class="tick" style="left:' + (g.at / scale * 100) + '%"><span class="up">' + pc(g.at) + '</span><span class="dn">' + g.mult + 'x</span></div>'; }).join("") + '</div>' +
+    '<div class="earn"><span class="amt">' + rs(m.earned) + '</span><span class="ink2">' + (m.mult ? 'earned so far at ' + m.mult + 'x (' + (R.rate * 100).toFixed(2) + '% of CV × ' + m.mult + ')' : 'earned so far. Earning starts at 60%.') + '</span></div></section>';
+  var nextG = m.gates.filter(function(g){ return !g.reached; })[0];
+  if (nextG) h += '<section class="card next">' + (m.open ? '' : '<div class="eyebrow" style="margin-bottom:4px">This month is closed</div>') +
+    (m.open ? '<b>' + cr(nextG.need) + ' more</b> gets you to ' + pc(nextG.at) + ' and <b>' + rs(nextG.earn) + '</b> this month.' : 'You finished at ' + pc(m.pct) + '. ' + cr(nextG.need) + ' more would have reached ' + pc(nextG.at) + '.') + '</section>';
+  else h += '<section class="card next"><b>Target hit.</b> Every extra rupee of CV still pays ' + (R.rate * 300).toFixed(2) + '% at 3x.</section>';
+  h += '<section class="card"><h2 style="margin-bottom:12px">What each gate pays you</h2><div class="gates">' + m.gates.map(function(g){
+    return '<div class="gate' + (g.reached ? ' done' : '') + '"><span class="t">' + pc(g.at) + ' · ' + g.mult + 'x</span><span class="v">' + rs(g.earn) + '</span><span class="small ' + (g.reached ? '' : 'muted') + '">' + (g.reached ? 'Reached' : cr(g.need) + ' to go') + '</span></div>'; }).join("") + '</div></section>';
+  if (m.open) {
+    if (m.groups.length) {
+      h += '<section class="card"><h2>Your moves for ' + mName(ui.month) + '</h2><p class="small muted" style="margin:4px 0 14px">Fastest first. Each step adds to the one before it.</p>';
+      m.groups.forEach(function(g, i){
+        h += '<div class="step"><div class="n">' + (i + 1) + '</div><div><h3>' + esc(g.title) + '</h3><div class="small ink2">' + esc(g.sub) + '</div>' +
+          '<div class="impact"><span>+' + cr(g.total) + '</span><span>→ ' + pc(g.afterPct) + '</span><span>→ ' + rs(g.afterEarn) + ' this month</span></div><div class="deals">' +
+          g.items.map(function(it){ var a = it.app, other = it.landsIn && it.landsIn !== ui.month;
+            return '<div class="deal"><span class="c">' + esc(a.client) + '</span><span class="v">' + (it.est ? '~' : '') + cr(it.value) + '</span><span class="m">' +
+              esc([shortLaunch(a.launch), a.plot ? 'Plot ' + a.plot : 'No plot yet', a.status, a.pcf ? 'PCF ' + fmtD(a.pcf) : ''].filter(Boolean).join(' · ')) +
+              (it.missing ? '<br><span class="chip">Get it updated on SFDC</span>' : '') +
+              (other ? '<br>Its BA2 date is in ' + esc(mName(it.landsIn)) + ', so it counts there, not this month.' : '') + '</span></div>'; }).join("") + '</div></div></div>';
+      });
+      h += '</section>';
+    } else h += '<section class="card"><h2>Your moves for ' + mName(ui.month) + '</h2><p class="ink2" style="margin:6px 0 0">No open deals in the system for you right now. Every new application you close moves you up.</p></section>';
+  }
+  h += '<section class="card"><h2>Counted in ' + mName(ui.month) + '</h2><p class="small muted" style="margin:4px 0 12px">BA2 date in ' + mName(ui.month) + ' and Sales Checklist done in SFDC. Revenue is SFDC CV.</p>' +
+    (m.counted.length ? '<div class="deals">' + m.counted.slice().sort(function(x, y){ return x.ba2 < y.ba2 ? -1 : 1; }).map(function(a){
+      return '<div class="deal"><span class="c">' + esc(a.client) + '</span><span class="v">' + cr(a.scv) + '</span><span class="m">' + esc([shortLaunch(a.launch), a.plot ? 'Plot ' + a.plot : '', 'BA2 ' + fmtD(a.ba2)].filter(Boolean).join(' · ')) + ' <span class="chip ok">Counted</span></span></div>'; }).join("") + '</div>'
+      : '<p class="ink2" style="margin:0">Nothing counted yet this month.</p>') + '</section>';
+  h += '<section class="card"><h2 style="margin-bottom:12px">Your quarter</h2><div class="q">' + q.months.map(function(x){
+    return '<div class="qm' + (x.month === ui.month ? ' cur' : '') + '"><span class="small muted">' + mName(x.month) + '</span><span class="p">' + pc(x.pct) + '</span><div class="mini"><i style="width:' + Math.min(100, x.pct * 100) + '%"></i></div><span class="small">' + rs(x.earned) + (x.mult ? ' · ' + x.mult + 'x' : '') + '</span></div>'; }).join("") + '</div>' +
+    '<div class="earn" style="margin-top:14px"><span class="amt">' + rs(q.total) + '</span><span class="ink2">for the quarter so far' + (q.streak ? ', including the 25% streak bonus' : '') + '</span></div>' +
+    '<p class="small muted" style="margin:6px 0 0">' + (q.streak ? 'You hit 100% in all three months.' : '100% in all three months adds a 25% streak bonus on top.') + ' Payouts are capped at 2x your quarterly CTC (the streak bonus sits outside the cap); the cap is not applied here.</p></section>';
+  h += '<section class="card"><details><summary>How this is worked out</summary><ul>' +
+    '<li>Your ' + mName(ui.month) + ' achievement is the SFDC CV of your deals whose BA2 date falls in ' + mName(ui.month) + ' and whose Sales Checklist is done.</li>' +
+    '<li>Below 60% of target pays nothing. From 60% you earn ' + (R.rate * 100).toFixed(2) + '% of that CV × 1, from 80% × 2, from 100% × 3.</li>' +
+    '<li>Target: ' + cr(m.target) + ' for ' + mName(ui.month) + '. The ' + R.label + ' standard is ' + cr(R.target) + ' a month.</li>' +
+    '<li>Deals still to close use CV from the master; deals with no plot use the launch\'s average CV, marked ~.</li>' +
+    '<li>Only One Goa launch deals from the master are included. Cancelled applications are left out.</li></ul></details></section>';
+  return h;
+}
+
+function adminHTML(){
+  var mk = ui.adminMonth || ui.month, ppl = people(STATE.apps, ui.role);
+  return '<section class="card"><h2>Targets for ' + mName(mk) + ' · ' + ui.role + '</h2><p class="small muted" style="margin:4px 0 12px">In ₹ Cr. Leave blank to use the standard ' + cr(ROLES[ui.role].target) + '.</p>' +
+    '<div class="row" style="margin-bottom:10px"><div class="seg" role="group" aria-label="Target month">' + MONTHS.map(function(m){ return '<button data-amonth="' + m.key + '" aria-pressed="' + (mk === m.key) + '">' + m.short + '</button>'; }).join("") + '</div></div>' +
+    '<div class="tablewrap"><table><thead><tr><th>Name</th><th style="text-align:right">Target (Cr)</th></tr></thead><tbody>' + ppl.map(function(p){
+      var v = (STATE.targets || {})[ui.role + "|" + p.key + "|" + mk];
+      return '<tr><td>' + esc(p.name) + '</td><td style="text-align:right"><input type="number" step="0.1" min="0" data-tk="' + esc(ui.role + "|" + p.key + "|" + mk) + '" value="' + (v ? (v / 1e7) : '') + '" placeholder="' + (ROLES[ui.role].target / 1e7) + '" aria-label="Target for ' + esc(p.name) + '"></td></tr>'; }).join("") + '</tbody></table></div></section>' +
+    '<section class="card"><h2>Update the deals</h2><p class="small ink2" style="margin:6px 0 10px">Choose the latest master sheet. The page reads the Customer Master tab; phone numbers, emails and remarks are not kept.</p>' +
+    '<input type="file" id="file" accept=".xlsx,.xlsm,.xls"><p class="small" id="fileInfo" style="margin:8px 0 0"></p></section>' +
+    '<section class="card"><div class="row"><button class="btn primary" id="saveAll">' + (STANDALONE ? 'Download updated page' : 'Save for everyone') + '</button><span class="small muted">' + (STANDALONE ? 'Downloads a new index.html with these targets and data. Upload it to GitHub in place of the old one.' : 'Saves targets and any new data into the page.') + '</span></div></section>';
+}
+
+function bind(){
+  document.querySelectorAll("[data-role]").forEach(function(b){ b.onclick = function(){ ui.role = b.dataset.role; ui.key = ""; remember(); render(); }; });
+  document.querySelectorAll("[data-month]").forEach(function(b){ b.onclick = function(){ ui.month = b.dataset.month; ui.adminMonth = b.dataset.month; render(); }; });
+  var s = $("#name"); if (s) s.onchange = function(){ ui.key = s.value; remember(); render(); };
+  var a = $("#adminBtn"); if (a) a.onclick = function(){ ui.admin = !ui.admin; render(); };
+  document.querySelectorAll("[data-amonth]").forEach(function(b){ b.onclick = function(){ ui.adminMonth = b.dataset.amonth; render(); }; });
+  document.querySelectorAll("[data-tk]").forEach(function(i){ i.onchange = function(){ STATE.targets = STATE.targets || {}; var v = parseFloat(i.value); if (v > 0) STATE.targets[i.dataset.tk] = Math.round(v * 1e7); else delete STATE.targets[i.dataset.tk]; ui.dirty = true; }; });
+  var f = $("#file"); if (f) f.onchange = function(){ if (f.files[0]) readFile(f.files[0]); };
+  var sv = $("#saveAll"); if (sv) sv.onclick = saveAll;
+}
+
+/* ---- reading a new master ---- */
+function toISO(x){
+  if (typeof x === "number" && x > 30000 && x < 80000) return new Date(Date.UTC(1899, 11, 30) + Math.round(x) * 864e5).toISOString().slice(0, 10);
+  if (typeof x === "string") { var m = x.match(/^(\d{4})-(\d{2})-(\d{2})/); if (m) return m[0]; var n = x.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/); if (n) return n[3] + "-" + n[2].padStart(2, "0") + "-" + n[1].padStart(2, "0"); }
+  return "";
+}
+var clean = function(x){ return (x == null || x === 0 || x === "0" || x === false) ? "" : String(x).trim(); };
+var money = function(x){ var v = typeof x === "number" ? x : parseFloat(String(x || "").replace(/[^0-9.]/g, "")); return v > 0 ? Math.round(v) : 0; };
+function readFile(file){
+  var info = $("#fileInfo"); info.textContent = "Reading…";
+  var r = new FileReader();
+  r.onload = function(){
+    try {
+      var wb = XLSX.read(new Uint8Array(r.result), { type: "array", cellDates: false });
+      var best = null;
+      wb.SheetNames.forEach(function(n){ var rows = XLSX.utils.sheet_to_json(wb.Sheets[n], { header: 1, raw: true, defval: null });
+        for (var i = 0; i < Math.min(rows.length, 8); i++) { var hd = (rows[i] || []).map(function(c){ return String(c == null ? "" : c).trim().toLowerCase(); });
+          if (hd.indexOf("app status") >= 0 && hd.indexOf("ba2 date") >= 0 && hd.indexOf("csm") >= 0) { if (!best || n === "Customer Master") best = { name: n, rows: rows, hi: i, h: hd }; break; } } });
+      if (!best) { info.textContent = "Couldn't find a sheet with App Status, BA2 Date and CSM columns."; return; }
+      var hd = best.h, c = function(nm){ return hd.indexOf(nm); };
+      var C = { launch: c("launch"), eoi: c("eoi id"), date: c("eoi date"), client: c("client name"), status: c("app status"), csm: c("csm"), ctl: c("ctl"), appId: c("app id"), plot: c("plot number"), cv: c("cv"), scv: c("sfdc cv"), chk: c("sales checklist"), pcf: c("pcf date"), ba2: c("ba2 date") };
+      var missing = Object.keys(C).filter(function(k){ return C[k] < 0 && ["eoi", "appId", "date"].indexOf(k) < 0; });
+      if (missing.length) { info.textContent = "Missing columns: " + missing.join(", "); return; }
+      var g = function(row, k){ return C[k] >= 0 ? row[C[k]] : null; };
+      var out = [];
+      best.rows.slice(best.hi + 1).forEach(function(row){
+        if (!clean(g(row, "launch"))) return;
+        var st = clean(g(row, "status")); if (st.toLowerCase() === "cancelled") return;
+        var chk = g(row, "chk");
+        out.push({ id: STATE.mask ? "" : (clean(g(row, "appId")) || clean(g(row, "eoi"))), client: STATE.mask ? maskName(clean(g(row, "client"))) : clean(g(row, "client")), launch: clean(g(row, "launch")), date: toISO(g(row, "date")), status: st,
+          plot: clean(g(row, "plot")), cv: money(g(row, "cv")), scv: money(g(row, "scv")), chk: chk === true || String(chk).toLowerCase() === "true",
+          pcf: toISO(g(row, "pcf")), ba2: toISO(g(row, "ba2")), csm: clean(g(row, "csm")), ctl: clean(g(row, "ctl")) });
+      });
+      STATE.apps = out; STATE.meta = { file: file.name, asOf: new Date().toISOString().slice(0, 10) }; ui.dirty = true;
+      info.textContent = out.length + " live applications read from \"" + best.name + "\". Press " + (STANDALONE ? "Download updated page" : "Save for everyone") + " next.";
+    } catch (e) { info.textContent = "Couldn't read that file. Is it an .xlsx?"; }
+  };
+  r.readAsArrayBuffer(file);
+}
+
+/* ---- saving: rebuild this page with the new data inside it ---- */
+var SKELETON = document.getElementById("skel").textContent;
+function rebuild(){
+  var json = JSON.stringify(STATE).replace(/</g, "\\u003c");
+  var head = '<title>' + document.title + '</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n' + '<link id="fonts" rel="stylesheet" href="' + document.getElementById("fonts").getAttribute("href") + '">' + '\n';
+  return SKELETON + "\n" + head + '<style id="css">' + document.getElementById("css").textContent + '</style>\n<div class="wrap" id="root"></div>\n<div class="toast" id="toast" hidden></div>\n' +
+    '<script id="skel" type="text/plain">' + SKELETON + '</' + 'script>\n<script id="state" type="application/json">' + json + '</' + 'script>\n' +
+    '<script src="' + document.getElementById("xlsx").getAttribute("src") + '" id="xlsx"></' + 'script>\n<script id="app">' + document.getElementById("app").textContent + '</' + 'script>\n</body></html>';
+}
+function saveAll(){
+  var b = $("#saveAll");
+  if (STANDALONE) {
+    var url = URL.createObjectURL(new Blob([rebuild()], { type: "text/html" }));
+    var a = document.createElement("a"); a.href = url; a.download = "index.html"; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    toast("Downloaded index.html. Upload it to GitHub."); return;
+  }
+  if (!ui.artifact) { toast("Saving isn't available here. Open the page on claude.ai, signed in."); return; }
+  b.disabled = true; b.textContent = "Saving…";
+  ui.artifact.publish(rebuild()).then(function(){ toast("Saved for everyone"); }, function(e){
+    b.disabled = false; b.textContent = "Save for everyone";
+    toast(e && (e.code === "not_writer" || e.code === "not_granted") ? "Only the owner can save." : e && e.code === "conflict" ? "Someone saved first. The page will reload." : "Couldn't save just now. Try again.");
+  });
+}
+
+render();
+if (window.claude && claude.use) {
+  Promise.all([claude.use("user"), claude.use("artifact")]).then(function(r){
+    var user = r[0]; ui.artifact = r[1];
+    if (!user || !ui.artifact) return;
+    return Promise.all([user.isOwner(), user.canEdit()]).then(function(v){ ui.canEdit = !!(v[0] || v[1]); if (ui.canEdit) render(); });
+  }).catch(function(){});
+}
+})();
+</script>
+</body></html>
